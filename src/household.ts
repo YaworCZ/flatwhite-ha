@@ -8,6 +8,8 @@ export interface HouseholdConfig {
   nameday?:string;
   temperatures?:{entity:string;name:string}[];
   cameras?:{entity:string;name:string}[];
+  doors?:{entity:string;name:string}[];
+  transit_url?:string;
   waste?:string;
   warnings?:string;
   transit?:string;
@@ -42,6 +44,9 @@ export class FlatwhiteHouseholdCard extends HTMLElement {
     if(temps.length){const section=el('section','household-section');section.append(el('h3','','Temperatures'));const grid=el('div','temperature-grid');for(const t of temps)this.addEntity(grid,t.name,t.entity,'mdi:thermometer',(s,a)=>`${s} ${a.unit_of_measurement||'°C'}`);section.append(grid);card.append(section);}
     const waste=this.state(this.config.waste);const events=waste?.attributes?.events;
     if(waste){const section=el('section','household-section');section.append(el('h3','','Waste collection'));const list=el('div','waste-list');const items=Array.isArray(events)?events.slice(0,5):[this.value(this.config.waste)||'Unavailable'];for(const event of items)list.append(el('span','waste-item',String(event)));section.append(list);section.addEventListener('click',()=>moreInfo(this,this.config.waste!));card.append(section);}
+    const doors=(this.config.doors||[]).filter(d=>this.state(d.entity));
+    if(doors.length){const section=el('section','household-section');section.append(el('h3','','Doors'));const grid=el('div','temperature-grid');for(const d of doors){const entity=this.state(d.entity)!;const tile=el('button','metric door-metric');tile.type='button';tile.addEventListener('click',()=>moreInfo(this,d.entity));const badge=el('span','metric-icon');badge.append(icon('mdi:door'));const copy=el('span','metric-copy');copy.append(el('span','metric-name',d.name));copy.append(el('span','metric-value',entity.state==='unavailable'||entity.state==='unknown'?'Unavailable':entity.state==='on'?'Open':'Closed'));tile.append(badge,copy);grid.append(tile);}section.append(grid);card.append(section);}
+    if(this.config.transit_url){const section=el('section','household-section transit-section');section.append(el('h3','','Public transport'));const frame=el('iframe');frame.src=this.config.transit_url;frame.title='Public transport departures';frame.loading='lazy';section.append(frame);card.append(section);}
     const cameras=(this.config.cameras||[]).filter(c=>this.state(c.entity));
     if(cameras.length){const section=el('section','household-section');section.append(el('h3','','Cameras'));const grid=el('div','camera-grid');for(const c of cameras){const state=this.state(c.entity)!;const tile=el('button','camera-tile');tile.type='button';tile.setAttribute('aria-label',`Open ${c.name} camera`);tile.addEventListener('click',()=>moreInfo(this,c.entity));const picture=state.attributes.entity_picture;if(typeof picture==='string'){const img=el('img');img.src=picture;img.alt='';tile.append(img);}else{const placeholder=el('span','camera-placeholder');placeholder.append(icon('mdi:cctv'));tile.append(placeholder);}tile.append(el('span','camera-name',c.name));grid.append(tile);}section.append(grid);card.append(section);}
     this.root.replaceChildren(style,card);
