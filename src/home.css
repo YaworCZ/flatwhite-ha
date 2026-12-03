@@ -404,3 +404,7 @@ main > :has(+ .dock) { margin-bottom: 30px; }
 .door-chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55; }
 .door-chip.open { color: #c46f00; }
 .door-chip.open::before { background: #ff9f0a; opacity: 1; box-shadow: 0 0 0 3px rgba(255, 159, 10, .2); }
+
+/* Compact home information panel: climate, security, local notices and cameras. */
+.bento > flatwhite-household-card { order: 12; grid-column: 1 / -1; }
+.bento.room-page > flatwhite-household-card { display: none; }
