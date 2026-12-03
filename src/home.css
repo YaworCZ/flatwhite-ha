@@ -429,3 +429,17 @@ main > :has(+ .dock) { margin-bottom: 30px; }
 .home.compact .lights-grid { gap: 10px; }
 .home.compact .light-tile { padding: 12px; }
 .home.compact flatwhite-coffee-card, .home.compact .media-card { min-height: 300px; }
+
+/* A wider landscape composition: balance weather with rooms and keep device rows together. */
+.home.compact .bento > flatwhite-weather-card { grid-column: span 6; }
+.home.compact .bento > .rooms-card { grid-column: span 6; }
+.home.compact .bento > .lights-section { grid-column: span 8; }
+.home.compact .bento > flatwhite-network-card { grid-column: span 4; }
+.home.compact .bento > :is(flatwhite-dishwasher-card, flatwhite-tesla-card, flatwhite-vacuum-card, flatwhite-printer-card) { grid-column: span 3; }
+.home.compact .bento > flatwhite-energy-card,
+.home.compact .bento > flatwhite-household-card,
+.home.compact .bento > .glances,
+.home.compact .bento > .empty-room { grid-column: 1 / -1; }
+.home.compact .bento > .media-card,
+.home.compact .bento > flatwhite-coffee-card,
+.home.compact .bento > flatwhite-tv-card { min-height: 270px; }
