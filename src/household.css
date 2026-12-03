@@ -24,3 +24,22 @@ h3{font-size:14px;margin:0 0 10px;font-weight:650}
 
 .door-metric .metric-icon{background:var(--active,rgba(255,174,55,.82))}.transit-section iframe{display:block;width:100%;height:380px;border:0;border-radius:20px;overflow:hidden;background:var(--well,rgba(255,255,255,.5))}
 @media(max-width:600px){.transit-section iframe{height:250px}}
+
+
+:host([compact]) .household { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:10px; padding:16px; }
+:host([compact]) .household-head, :host([compact]) .status-grid { grid-column:1/-1; margin:0; }
+:host([compact]) .status-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; }
+:host([compact]) .metric { gap:7px; padding:7px 9px; border-radius:14px; }
+:host([compact]) .metric-icon { width:28px; height:28px; }
+:host([compact]) .metric-icon ha-icon { --mdc-icon-size:16px; }
+:host([compact]) .metric-value { font-size:12px; }
+:host([compact]) .household-section { margin:0; min-width:0; }
+:host([compact]) .household-section:nth-of-type(1), :host([compact]) .household-section:nth-of-type(3) { grid-column:1/7; }
+:host([compact]) .household-section:nth-of-type(2), :host([compact]) .household-section:nth-of-type(4) { grid-column:7/-1; }
+:host([compact]) .household-section:nth-of-type(5) { grid-column:1/-1; }
+:host([compact]) h3 { margin-bottom:6px; }
+:host([compact]) .camera-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
+:host([compact]) .camera-tile { border-radius:14px; }
+:host([compact]) .camera-name { padding:18px 9px 7px; font-size:11px; }
+:host([compact]) .transit-section iframe { height:210px; border-radius:14px; }
+@media(max-width:900px){:host([compact]) .status-grid{grid-template-columns:repeat(3,minmax(0,1fr))}:host([compact]) .camera-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -10,6 +10,7 @@ views:
     cards:
       - type: custom:flatwhite-home-card
         weather: weather.forecast_home
+        # compact: true            # denser full-width layout for landscape displays
         coffee:
           entity: switch.my_linea_micra
           model: auto          # micra | mini | mini-r | auto

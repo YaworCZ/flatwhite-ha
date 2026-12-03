@@ -140,6 +140,8 @@ Each appliance also appears on the room page of the area its device is in. So th
 
 Everything below is optional. Anything you set replaces what Flatwhite would have found for that option, so you can override just the lights and let it find the rest.
 
+Set `compact: true` for a tighter, full-width layout suited to landscape displays.
+
 ```yaml
 type: custom:flatwhite-home-card
 exclude:                        # entities or areas to leave out of what it finds
