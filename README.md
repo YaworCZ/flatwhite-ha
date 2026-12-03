@@ -38,6 +38,7 @@
 ## What's in it
 
 **Around the house**
+- **Household overview**: optional compact panel for security mode, outdoor and room temperatures, name days, waste pickup, local warnings, transit notices and camera snapshots.
 - **Happening now**: live capsules that only appear when something is going on: lights on, music playing, a wash running, the car charging, a print running, a door left open.
 - **Weather**: now, the next hours, and the week as temperature-range bars on one shared scale.
 - **Rooms**: every room with what's happening there. Tap to open it, or switch all its lights at once.
@@ -131,6 +132,8 @@ With no options at all, Flatwhite reads your Home Assistant setup:
 | Network | Ping and Speedtest.net, plus TechnitiumDNS and Tailscale devices when you have them. |
 | Electricity | The grid consumption (and its cost) you chose in **Settings → Energy**. |
 
+The optional `household` block lets you add entities that are specific to your home. Temperatures and cameras accept lists of `{ entity, name }`; the other fields accept one entity ID. Waste sensors may expose an `events` attribute containing the next collection dates. Camera tiles use the entity's `entity_picture` and open Home Assistant's more-info panel when tapped.
+
 Each appliance also appears on the room page of the area its device is in. So the easiest way to tidy things up is in Home Assistant itself: give devices an area, hide entities you don't want, and rename things there.
 
 ## Configuration
@@ -167,6 +170,20 @@ network:
     - { prefix: my_server, name: Server, icon: mdi:server, role: Exit node · DNS }
     - { prefix: my_iphone, name: iPhone, icon: mdi:cellphone }
 dishwasher: sensor.dishwasher_operation_state
+household:
+  title: At home
+  security: input_select.security_mode
+  outside: sensor.outside_temperature
+  nameday: sensor.nameday
+  warnings: sensor.local_weather_warnings
+  transit: sensor.transit_disruptions
+  waste: sensor.waste_collection
+  temperatures:
+    - { entity: sensor.living_room_temperature, name: Living room }
+    - { entity: sensor.office_temperature, name: Office }
+  cameras:
+    - { entity: camera.front_door, name: Front door }
+    - { entity: camera.driveway, name: Driveway }
 energy:
   statistic: esb_smart_meter:usage_10000000000   # grid consumption, as in Settings → Energy
   cost: esb_smart_meter:cost_10000000000         # optional
