@@ -23,7 +23,7 @@ export class FlatwhiteHouseholdCard extends HTMLElement {
   private hassData?:Hass;
   setConfig(config:HouseholdConfig){this.config={...config};this.render();}
   set hass(value:Hass){this.hassData=value;this.render();}
-  private label(key:string){const cs:Record<string,string>={Security:'Zabezpečení',Outside:'Venku',Nameday:'Jmeniny',Warnings:'Varování',Transit:'Doprava',Temperatures:'Teploty',this.label('Waste collection'):'Odvoz odpadu',Cameras:'Kamery',Doors:'Dveře',this.label('Public transport'):'Odjezdy'};return this.config.language==='cs'?cs[key]||key:key;}
+  private label(key:string){const cs:Record<string,string>={Security:'Zabezpečení',Outside:'Venku',Nameday:'Jmeniny',Warnings:'Varování',Transit:'Doprava',Temperatures:'Teploty','Waste collection':'Odvoz odpadu',Cameras:'Kamery',Doors:'Dveře','Public transport':'Odjezdy'};return this.config.language==='cs'?cs[key]||key:key;}
   private state(id?:string){return id?this.hassData?.states[id]:undefined;}
   private value(id?:string){const e=this.state(id);return e?.state&& !['unknown','unavailable'].includes(e.state)?e.state:undefined;}
   private addEntity(parent:HTMLElement,name:string,id:string,glyph:string,format?:(state:string,attrs:Record<string,any>)=>string){
