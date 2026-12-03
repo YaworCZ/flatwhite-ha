@@ -35,4 +35,19 @@ views:
         vacuum: vacuum.my_robot
         dishwasher: sensor.dishwasher_operation_state
         placement: { tv: living_room, coffee: kitchen, dishwasher: kitchen, vacuum: studio, tesla: garage }
+        # Optional compact section for household sensors not matched to an appliance card.
+        household:
+          title: At home
+          security: input_select.security_mode
+          outside: sensor.outside_temperature
+          nameday: sensor.nameday
+          warnings: sensor.local_weather_warnings
+          transit: sensor.transit_disruptions
+          waste: sensor.waste_collection
+          temperatures:
+            - { entity: sensor.living_room_temperature, name: Living room }
+            - { entity: sensor.office_temperature, name: Office }
+          cameras:
+            - { entity: camera.front_door, name: Front door }
+            - { entity: camera.driveway, name: Driveway }
         # daily: https://example.com   # optional: serves latest.webp + history.json for the TV screen
